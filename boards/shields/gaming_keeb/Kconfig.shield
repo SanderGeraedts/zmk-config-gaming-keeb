@@ -1,0 +1,2 @@
+config SHIELD_GAMING_KEEB
+    def_bool $(shields_list_contains,gaming_keeb)

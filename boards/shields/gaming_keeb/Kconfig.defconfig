@@ -1,0 +1,6 @@
+if SHIELD_GAMING_KEEB
+
+config ZMK_KEYBOARD_NAME
+    default "Gaming Keeb"
+
+endif
