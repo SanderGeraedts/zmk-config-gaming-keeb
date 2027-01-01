@@ -1,0 +1,51 @@
+if SHIELD_GAMING_KEEB_VIEW
+
+config LS0XX_VCOM_THREAD_PRIO
+    default 11
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+config LV_Z_MEM_POOL_SIZE
+    default 8192
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config GAMING_KEEB_VIEW
+    bool "Gaming Keeb status screen"
+    default y
+    depends on ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    select LV_USE_CANVAS
+    select LV_FONT_MONTSERRAT_12
+    select LV_FONT_MONTSERRAT_14
+    select LV_FONT_MONTSERRAT_18
+    select LV_FONT_MONTSERRAT_24
+
+if GAMING_KEEB_VIEW
+
+config GAMING_KEEB_VIEW_FLIP
+    bool "Turn the screen contents upside down"
+
+config GAMING_KEEB_VIEW_SESSION_RESET_MIN
+    int "Minutes without a key press before the session timer starts again"
+    default 15
+
+endif # GAMING_KEEB_VIEW
+
+endif # SHIELD_GAMING_KEEB_VIEW
