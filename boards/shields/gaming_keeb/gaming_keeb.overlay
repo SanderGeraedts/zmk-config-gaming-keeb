@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
 
 /* D10 and D16 (columns 1 and 2) are the NFC pins, use them as normal GPIO. */
 &uicr {
@@ -13,7 +14,7 @@
 / {
     chosen {
         zmk,kscan = &kscan0;
-        zmk,matrix-transform = &default_transform;
+        zmk,physical-layout = &default_layout;
     };
 
     kscan0: kscan {
@@ -52,6 +53,48 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(2,6)
 RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6)
                         RC(4,3) RC(4,2) RC(4,1) RC(4,0)
         >;
+    };
+
+    /* Key positions as on the PCB, drawn by ZMK Studio. */
+    default_layout: default_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Default";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+        keys  /*                   w   h    x    y   rot   rx   ry */
+            = <&key_physical_attrs 100 100    0   75     0    0    0>
+            , <&key_physical_attrs 100 100  100   75     0    0    0>
+            , <&key_physical_attrs 100 100  200   25     0    0    0>
+            , <&key_physical_attrs 100 100  300    0     0    0    0>
+            , <&key_physical_attrs 100 100  400   25     0    0    0>
+            , <&key_physical_attrs 100 100  500   50     0    0    0>
+            , <&key_physical_attrs 100 100  600   75     0    0    0>
+            , <&key_physical_attrs 100 100    0  175     0    0    0>
+            , <&key_physical_attrs 100 100  100  175     0    0    0>
+            , <&key_physical_attrs 100 100  200  125     0    0    0>
+            , <&key_physical_attrs 100 100  300  100     0    0    0>
+            , <&key_physical_attrs 100 100  400  125     0    0    0>
+            , <&key_physical_attrs 100 100  500  150     0    0    0>
+            , <&key_physical_attrs 100 100  600  175     0    0    0>
+            , <&key_physical_attrs 100 100    0  275     0    0    0>
+            , <&key_physical_attrs 100 100  100  275     0    0    0>
+            , <&key_physical_attrs 100 100  200  225     0    0    0>
+            , <&key_physical_attrs 100 100  300  200     0    0    0>
+            , <&key_physical_attrs 100 100  400  225     0    0    0>
+            , <&key_physical_attrs 100 100  500  250     0    0    0>
+            , <&key_physical_attrs 100 100  600  275     0    0    0>
+            , <&key_physical_attrs 100 100    0  375     0    0    0>
+            , <&key_physical_attrs 100 100  100  375     0    0    0>
+            , <&key_physical_attrs 100 100  200  325     0    0    0>
+            , <&key_physical_attrs 100 100  300  300     0    0    0>
+            , <&key_physical_attrs 100 100  400  325     0    0    0>
+            , <&key_physical_attrs 100 100  500  350     0    0    0>
+            , <&key_physical_attrs 100 100  600  375     0    0    0>
+            , <&key_physical_attrs 100 100  354  463   500  404  513>
+            , <&key_physical_attrs 100 100  468  478  1000  518  528>
+            , <&key_physical_attrs 100 100  581  503  1500  631  553>
+            , <&key_physical_attrs 100 100  691  538  2000  741  588>
+            ;
     };
 };
 

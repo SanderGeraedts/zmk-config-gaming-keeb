@@ -2,6 +2,8 @@
 include:
   - board: nice_nano//zmk
     shield: gaming_keeb nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: gaming_keeb
   # Flash this once if Bluetooth pairing ever gets stuck, then flash gaming_keeb again.
   - board: nice_nano//zmk

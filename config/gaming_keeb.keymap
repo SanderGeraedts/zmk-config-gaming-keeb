@@ -47,14 +47,23 @@
         sys_layer {
             display-name = "System";
 // | BOOT|BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |
-// |     |USB/BT
+// |STUDIO|USB/BT|   (STUDIO = unlock for ZMK Studio)
             bindings = <
 &bootloader  &bt BT_CLR    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&none        &out OUT_TOG  &none         &none         &none         &none         &none
+&studio_unlock  &out OUT_TOG  &none         &none         &none         &none         &none
 &none        &none         &none         &none         &none         &none         &none
 &none        &none         &none         &none         &none         &none         &none
                                          &none         &none         &none         &none
             >;
+        };
+
+        // Empty spare layers, only usable from ZMK Studio.
+        extra1 {
+            status = "reserved";
+        };
+
+        extra2 {
+            status = "reserved";
         };
     };
 };
